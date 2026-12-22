@@ -1,0 +1,9 @@
+# never commit API keys
+.streamlit/secrets.toml
+
+# training logs and Python cache
+catboost_info/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

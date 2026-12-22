@@ -163,8 +163,12 @@ def shap_figure(contribs):
     cols = [COLORS["pos"] if v >= 0 else COLORS["neg"] for v in vals]
     fig = go.Figure(go.Bar(x=vals, y=feats, orientation="h", marker_color=cols,
                            text=[f"{v:+.2f}" for v in vals], textposition="outside", cliponaxis=False))
+    # leave room on both sides so the +/- value labels don't overlap the feature names
+    lo, hi = min(min(vals), 0.0), max(max(vals), 0.0)
+    pad = 0.30 * (hi - lo or 1.0)
     fig.update_layout(height=300, margin=dict(l=10, r=34, t=10, b=10),
-                      xaxis_title="push on the score  (green = towards purchase)",
+                      xaxis=dict(range=[lo - (pad if lo < 0 else 0.05 * pad), hi + pad]),
+                      xaxis_title="green pushes towards buying",
                       plot_bgcolor="white", font=dict(size=13))
     fig.add_vline(x=0, line_width=1, line_color="#999")
     return fig
